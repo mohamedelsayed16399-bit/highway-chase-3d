@@ -1,4 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>مطاردة الطريق السريع</title>
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="مطاردة الطريق السريع — مشروع عربي في المتصفح (لعبة 3D)">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#101424;color:#fff;font-family:system-ui,Tahoma,sans-serif}
@@ -131,5 +133,17 @@ function frame(t){const rdt=(t-last)/1000;const dt=Math.min(.05,rdt);last=t;
  scene.background.setHex(S.flash>0?0xaa3322:SKY);hud();renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.G={s:S,start,SV,pauseGame,resumeGame,toMenu,setCar,step(n,d=.05){for(let i=0;i<n;i++)update(d)},fire:shoot,nitro,setx(x){S.tx=x},god(){S.god=true},info(){return JSON.stringify({st:S.state,lv:S.lv,sc:Math.floor(S.score),hp:S.hp,cars:cars.length,d:Math.floor(S.dist),v:Math.round(S.v)})}};
-</script></body></html>
+</script><!-- muse-fix: localStorage export/import -->
+<div style="margin:12px;text-align:center">
+ <button onclick="museExportLS()">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+</div>
+<script>
+function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+</body></html>
 
