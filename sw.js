@@ -1,13 +1,13 @@
 // service worker — highway-chase-3d
 // الشل (index.html والملفات المحلية) من الكاش، وأصول الـCDN المعروفة
-// (Three.js 0.160.0 + نماذج GLB) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
+// (Three.js 0.160.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
 // فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
 // إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'highway-chase-3d-v5';
+const CACHE = 'highway-chase-3d-v6';
 const CDN_CACHE = 'highway-chase-3d-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
-const CORE = ['./', './index.html'];
-const CDN_PREFIXES = ['https://cdn.jsdelivr.net/npm/three@0.160.0/', 'https://cdn.jsdelivr.net/gh/Papyszoo/CC0-Public-Domain-Models@main/'];
+const CORE = ['./', './index.html', './models/race_future.glb', './models/sedan.glb', './models/taxi.glb', './models/suv.glb', './models/van.glb', './models/truck.glb', './models/police.glb', './models/ambulance.glb', './models/sedan_sports.glb', './models/road_straight.glb', './models/light_square.glb'];
+const CDN_PREFIXES = ['https://cdn.jsdelivr.net/npm/three@0.160.0/'];
 function isCDN(url) {
   return CDN_PREFIXES.some(function (p) { return url.indexOf(p) === 0; });
 }
