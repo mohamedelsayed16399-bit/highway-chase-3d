@@ -67,7 +67,8 @@ const CARS={
  me:{n:'المستقبلية',hp:0,rate:1,cost:0,desc:'متوازنة ومجانية'},
  sports:{n:'الرياضية ⚡',hp:0,rate:.6,cost:400,desc:'سرعة إطلاق نار أعلى بكتير'},
  police:{n:'سيارة الشرطة 🚔',hp:50,rate:1,cost:700,desc:'+50 صحة'},
- truck:{n:'الوحش 🛻',hp:120,rate:1.25,cost:1500,desc:'+120 صحة، إطلاق أبطأ'}};
+ truck:{n:'الوحش 🛻',hp:120,rate:1.25,cost:1500,desc:'+120 صحة، إطلاق أبطأ'},
+ suv:{n:'الدفع الرباعي 🚙',hp:30,rate:1.1,cost:900,desc:'+30 صحة، إطلاق أبطأ شوية'}};
 function setCar(k){if(me)scene.remove(me);me=car(k,k=='truck'?6.5:4.4);me.position.x=S.x;scene.add(me)}
 function endRun(){SV.gold+=S.runGold||0;SV.rec.runs++;if(S.score>SV.rec.bestScore)SV.rec.bestScore=Math.floor(S.score);if(S.dist>SV.rec.bestDist)SV.rec.bestDist=Math.floor(S.dist);if(S.lv>SV.rec.bestLv)SV.rec.bestLv=S.lv;const g=S.runGold||0;S.runGold=0;saveSV();return g}
 function overStats(g){$('os2').textContent='🪙 +'+g+' ذهب (رصيدك '+SV.gold+') — أفضل نقاط: '+SV.rec.bestScore+' • أطول مسافة: '+SV.rec.bestDist+' م • أعلى مستوى: '+SV.rec.bestLv}
