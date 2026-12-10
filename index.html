@@ -38,7 +38,7 @@ const CDN='models/';
 const CK='kenney-car-kit';
 const SRC={me:[CK,'race_future'],sedan:[CK,'sedan'],taxi:[CK,'taxi'],suv:[CK,'suv'],van:[CK,'van'],truck:[CK,'truck'],police:[CK,'police'],amb:[CK,'ambulance'],sports:[CK,'sedan_sports'],road:['kenney-city-kit-roads','road_straight'],lamp:['kenney-city-kit-roads','light_square']};
 const M={};let loaded=0;const keys=Object.keys(SRC);
-const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const LOWMEM=((navigator.deviceMemory&&navigator.deviceMemory<=4)||Math.min(innerWidth,innerHeight)<560);const DPR_MAX=Math.min(devicePixelRatio||1,1.5);const QDPR=[Math.min(DPR_MAX,1.4),Math.min(DPR_MAX,1.2),1,.85];let QL=-1,qCool=0;const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:!LOWMEM,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(DPR_MAX,1.4));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;function applyQuality(l){if(l===QL)return;QL=l;renderer.setPixelRatio(QDPR[l]);const sh=(l===0);renderer.shadowMap.enabled=sh;if(typeof sun!=='undefined'&&sun)sun.castShadow=sh;scene.traverse(o=>{if(o.isMesh&&o.material){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)m.needsUpdate=true}});resize();}
 const scene=new THREE.Scene();const SKY=0xf0a46b;scene.background=new THREE.Color(SKY);scene.fog=new THREE.Fog(0xf0b27f,40,150);
 const cam=new THREE.PerspectiveCamera(60,1,.1,260);
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}resize();addEventListener('resize',resize);
@@ -130,13 +130,13 @@ function update(dt){S.t+=dt;if(!me||S.state!='play')return;
 }
 function hud(){if(S.state=='pause')return;$('hpb').firstChild.style.width=Math.max(0,S.hp/S.mhp*100)+'%';$('spd').firstChild.nodeValue=Math.round(S.v*3.2);$('sc').textContent=Math.floor(S.score)+' نقطة';$('lv').textContent='المستوى '+S.lv;
  $('bf').lastChild.style.clipPath=`inset(${Math.max(0,S.fireCd)/(.18*(S.rate||1))*100}% 0 0 0)`;$('bn').lastChild.style.clipPath=`inset(${Math.max(0,S.nitCd)/7*100}% 0 0 0)`}
-let last=performance.now(),qN=0,qS=0,qDone=false;
+let last=performance.now(),qFr=0,qT=0,qGood=0;
 function frame(t){const rdt=(t-last)/1000;const dt=Math.min(.05,rdt);last=t;
- if(!qDone&&S.state=='play'){qN++;qS+=rdt;if(qN==60){qDone=true;if(qS/60>.034){sun.castShadow=false;renderer.shadowMap.enabled=false;renderer.setPixelRatio(1);resize();scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}}}
+ qFr++;qT+=rdt;qCool-=rdt;if(qT>=1){const fps=qFr/qT;qFr=0;qT=0;if(S.state=='play'&&!S.paused&&!document.hidden&&!window.__noAdapt&&qCool<=0){if(fps<28&&QL<3){applyQuality(QL+1);qGood=0;qCool=3}else if(fps>52){qGood++;if(qGood>=3&&QL>0){applyQuality(QL-1);qGood=0;qCool=3}}else qGood=0}}
  update(dt);if(me){const f=S.nit>0?1.12:1;cam.fov+=((S.nit>0?72:62)-cam.fov)*Math.min(1,dt*5);cam.updateProjectionMatrix();cam.position.set(S.x*.6,5.2,8.5);cam.lookAt(S.x*.4,1.4,-14);sun.position.set(S.x+14,22,10);sun.target.position.set(S.x,0,-6);scene.userData.g1&&scene.userData.g1.position.set(RW/2+60,-.05,-120)}
  scene.background.setHex(S.flash>0?0xaa3322:SKY);hud();renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-window.G={s:S,start,SV,pauseGame,resumeGame,toMenu,setCar,step(n,d=.05){for(let i=0;i<n;i++)update(d)},fire:shoot,nitro,setx(x){S.tx=x},god(){S.god=true},info(){return JSON.stringify({st:S.state,lv:S.lv,sc:Math.floor(S.score),hp:S.hp,cars:cars.length,d:Math.floor(S.dist),v:Math.round(S.v)})}};
+window.G={q(l){applyQuality(l);return QL},s:S,start,SV,pauseGame,resumeGame,toMenu,setCar,step(n,d=.05){for(let i=0;i<n;i++)update(d)},fire:shoot,nitro,setx(x){S.tx=x},god(){S.god=true},info(){return JSON.stringify({st:S.state,lv:S.lv,sc:Math.floor(S.score),hp:S.hp,cars:cars.length,d:Math.floor(S.dist),v:Math.round(S.v)})}};
 </script><!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
  <button onclick="museExportLS()" style="min-height:44px;padding:10px 16px">تصدير البيانات</button>
@@ -162,4 +162,3 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
 </div>
 <script src="./install.js" defer></script>
 </body></html>
-
