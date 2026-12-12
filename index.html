@@ -21,7 +21,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div><div id="hpb"><i></i></div><div id="sc" style="margin-top:4px;font-size:15px">0 نقطة</div></div><div style="text-align:left"><div id="spd">0<small>كم/س</small></div><div id="lv" style="font-size:14px">المستوى 1</div></div></div>
-<div id="banner"></div><button id="pauseBtn">⏸</button><div id="hint">اسحب يميناً ويساراً للتوجيه</div>
+<div id="banner"></div><button id="pauseBtn">⏸</button>
 <div class="ab" id="bf">إطلاق<div class="cd"></div></div><div class="ab" id="bn">نيترو<div class="cd"></div></div>
 <div class="scr" id="menu"><h1>مطاردة الطريق</h1><p>انطلق على الطريق السريع، أطلق النار على السيارات وحطّمها، وفعّل النيترو لتخترق الزحام. كل مستوى أسرع!</p><p id="recs" style="font-size:14px;color:#fde047;line-height:1.8;margin:0"></p><div id="bar"><i></i></div><button class="big" id="go" disabled>جاري التحميل...</button><button class="big" id="garBtn" style="background:linear-gradient(#64748b,#475569);color:#fff">🚗 المرآب</button></div>
 <div class="scr" id="pause" style="display:none"><h1>⏸ إيقاف مؤقت</h1><p id="ps"></p><button class="big" id="resume">استئناف</button><button class="big" id="restart" style="background:linear-gradient(#64748b,#475569);color:#fff">إعادة البدء</button><button class="big" id="tomenu" style="background:linear-gradient(#7f1d1d,#991b1b);color:#fff">القائمة الرئيسية</button></div>
@@ -162,4 +162,6 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
 </div>
 <script src="./install.js" defer></script>
 <style id="__fix">.scr{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}.scr>*{flex-shrink:0}.scr>:first-child{margin-top:auto}.scr>:last-child{margin-bottom:auto}.scr#menu{background:radial-gradient(#1b2a52fc,#0a0e1afe)}body:has(#menu:not([style*="none"])) > :is(#hud,#pause){visibility:hidden}</style>
+<div id="hint">اسحب يميناً ويساراً للتوجيه</div>
+<style>#hint{bottom:134px;opacity:1;font-weight:600}</style>
 </body></html>
